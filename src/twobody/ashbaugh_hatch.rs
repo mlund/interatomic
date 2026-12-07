@@ -120,6 +120,16 @@ impl AshbaughHatch {
         Self::new(lj, 1.0, cutoff)
     }
 
+    /// The underlying Lennard-Jones potential, with σ and ε.
+    pub const fn lennard_jones(&self) -> &LennardJones {
+        &self.lennard_jones
+    }
+
+    /// Hydrophobicity λ.
+    pub const fn lambda(&self) -> f64 {
+        self.lambda
+    }
+
     /// True if equivalent to WCA (λ=1, cutoff ≈ σ·2^(1/6)).
     pub fn is_wca(&self) -> bool {
         self.lambda == 1.0 && {
